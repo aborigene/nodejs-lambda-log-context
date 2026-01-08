@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Serverless
+.serverless/
+.serverless_plugins/
+
+# Environment
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+indexold.js
+serverless copy.yml

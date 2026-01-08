@@ -1,0 +1,22 @@
+{
+  "name": "nodejs-lambda-otel-log-enrichment",
+  "version": "1.0.0",
+  "description": "Lambda function with OpenTelemetry log enrichment for Dynatrace",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "deploy": "serverless deploy",
+    "remove": "serverless remove",
+    "logs": "serverless logs -f handler -t",
+    "invoke": "serverless invoke -f handler"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.9.0"
+  },
+  "devDependencies": {
+    "serverless": "^3.38.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

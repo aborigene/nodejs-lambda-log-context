@@ -1,0 +1,59 @@
+service: nodejs-lambda-otel-enrichment
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ${opt:region, 'us-east-1'}
+  memorySize: 128
+  timeout: 30
+  environment:
+    LOG_LEVEL: info
+    FETCH_TIMEOUT_MS: 500
+  
+  # Add Dynatrace layer ARN here
+  layers:
+    # Replace with your Dynatrace OneAgent layer ARN for your region
+    # Example: arn:aws:lambda:us-east-1:725887861453:layer:Dynatrace_OneAgent_1_299_0_20240912-084157_nodejs:1
+    # - arn:aws:lambda:${self:provider.region}:ACCOUNT:layer:Dynatrace_OneAgent_VERSION:1
+
+functions:
+  handler:
+    handler: index.handler
+    name: ${opt:stage, 'dev'}-pokemon-function
+    description: Pokemon API Lambda with OpenTelemetry log enrichment
+    layers:
+       - arn:aws:lambda:XXXXX
+    environment:
+      AWS_LAMBDA_EXEC_WRAPPER: /opt/dynatrace
+      DT_TENANT: YYYY
+      DT_CLUSTER_ID: 12312331
+      DT_CONNECTION_BASE_URL: https://YYYY.sprint.dynatracelabs.com
+      DT_CONNECTION_AUTH_TOKEN: dt0a01.XXXX
+      DT_LOG_COLLECTION_AUTH_TOKEN: dt0c01.XXXX
+      DT_OPEN_TELEMETRY_ENABLE_INTEGRATION: true
+
+
+    #events:
+      # Uncomment to add API Gateway trigger
+      # - http:
+      #     path: pokemon/{pokemon}
+      #     method: get
+      #     request:
+      #       parameters:
+      #         paths:
+      #           pokemon: true
+
+plugins:
+  # Add serverless-esbuild if you want to bundle and minify
+  # - serverless-esbuild
+
+# Package configuration
+package:
+  patterns:
+    - 'index.mjs'
+    - '!.git/**'
+    - '!.gitignore'
+    - '!README.md'
+    - '!.vscode/**'
